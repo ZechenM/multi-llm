@@ -1,0 +1,29 @@
+# ---- Secrets: never commit API keys or env files ----
+.env
+.env.*
+!.env.example
+*.key
+*secret*
+*credentials*
+
+# ---- Local runtime data ----
+# Open WebUI stores chats/accounts/keys in a Docker volume, but ignore any
+# local bind-mounts or exports just in case.
+data/
+open-webui-data/
+*.db
+*.sqlite
+*.sqlite3
+
+# ---- Ollama models (huge; live in ~/.ollama, never in the repo) ----
+models/
+*.gguf
+*.bin
+
+# ---- OS / editor cruft ----
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+*.swp
